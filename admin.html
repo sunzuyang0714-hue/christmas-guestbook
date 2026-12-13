@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071a17">
+  <title>留言管理 · 冬日来信</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body><main class="admin-shell">
+  <header class="topbar"><a class="wordmark" href="index.html"><span class="wordmark-mark">✳</span> 冬日来信</a><span class="topbar-note">PRIVATE MESSAGE DESK</span><a class="admin-link" href="index.html">返回留言树 <span aria-hidden="true">↗</span></a></header>
+  <section class="admin-main">
+    <p class="eyebrow"><span></span> OWNER'S DESK</p><h1>留言管理<em>。</em></h1><p class="admin-subtitle">审核每一份祝福，再让它点亮树梢。</p>
+    <form class="login-form" id="loginForm"><label for="email">管理员邮箱</label><input type="email" id="email" autocomplete="username" required placeholder="你的管理员邮箱"><label for="password">密码</label><input type="password" id="password" autocomplete="current-password" required placeholder="管理员密码"><button class="start-button" type="submit">登录管理后台 <span>↗</span></button><p id="loginFeedback" class="form-feedback" role="status" aria-live="polite"></p><p class="privacy-note">管理员账号需在 Supabase 控制台中单独创建；公开访客不能注册或访问此页面的留言列表。</p></form>
+    <section class="dashboard" id="dashboard" hidden><div class="dashboard-heading"><div><h2>收到的祝福</h2><p id="wishCounts">正在载入……</p></div><button id="logoutButton" class="logout-button" type="button">退出登录</button></div><div id="adminList" class="admin-list"></div></section>
+  </section><footer class="page-footer"><span>PRIVATE ADMIN VIEW</span><span>留言只对管理员开放审核</span><span>✳</span></footer>
+</main><script type="module" src="admin.js"></script></body></html>
