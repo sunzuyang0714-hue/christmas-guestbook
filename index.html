@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071a17">
-  <meta name="description" content="把圣诞祝福写在树上，一起点亮这个冬天。">
-  <title>冬日来信 · 圣诞留言树</title>
+  <meta name="description" content="把新年祝福写在树上，点亮新一年的开始。">
+  <title>冬日来信 · 新年祝福树</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,53 +18,46 @@
       <span class="topbar-note">A LITTLE WISH FOR WINTER</span>
       <a class="admin-link" href="admin.html">管理入口 <span aria-hidden="true">↗</span></a>
     </header>
-
     <section class="hero" id="top" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> A CHRISTMAS GUESTBOOK</p>
-        <h1 id="headline">把祝福，<br><em>留在这棵树上。</em></h1>
-        <p class="intro">写下一句想说的话。让每一份心意，<br class="desktop-break">都成为这个冬天的一点光。</p>
+        <p class="eyebrow"><span></span> A NEW YEAR WISH TREE</p>
+        <h1 id="headline">把新年祝福，<br><em>留在这棵树上。</em></h1>
+        <p class="intro">写下一句新年心愿。让每一份心意，<br class="desktop-break">都成为新一年的一点光。</p>
         <div class="hero-actions">
           <button class="start-button" id="startButton" type="button"><span>✦</span> 开始点亮</button>
-          <span class="helper-label">点选树上的空白位置，写下你的祝福</span>
+          <span class="helper-label">点选树上的一片灯光，写下你的新年祝福</span>
         </div>
       </div>
-
-      <div class="tree-scene" id="treeScene" aria-label="圣诞树留言区域">
-        <div class="scene-glow"></div>
-        <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="tree-scene" id="treeScene" aria-label="新年祝福树留言区域">
+        <div class="scene-glow"></div><canvas id="particles" aria-hidden="true"></canvas>
         <div class="tree-star" aria-hidden="true">✦</div>
-        <div class="tree-greeting" aria-live="polite">A TREE FULL OF<br>WARM WISHES</div>
-        <div class="wish-layer" id="wishLayer"></div>
-        <div class="tree-trunk" aria-hidden="true"></div>
-        <div class="tree-ground" aria-hidden="true"></div>
-        <span class="scene-caption">横向点击任意空白签 · 写下你的话</span>
+        <div class="tree-greeting" aria-live="polite">A TREE FULL OF<br>NEW YEAR WISHES</div>
+        <div class="wish-layer" id="wishLayer"></div><div class="tree-trunk" aria-hidden="true"></div><div class="tree-ground" aria-hidden="true"></div>
+        <span class="scene-caption">点击树上的小灯 · 写下你的新年祝福</span>
       </div>
     </section>
-
     <footer class="page-footer">
       <span>MADE OF LITTLE LIGHTS <b>✳</b></span>
-      <span id="footerStatus">留言经过审核后会点亮在树上</span>
-      <span>圣诞快乐 <b>♡</b></span>
+      <span id="footerStatus">留言只给主人查看，访客看不到其他人的内容</span>
+      <span>新年快乐 <b>♡</b></span>
     </footer>
   </main>
-
   <dialog class="wish-dialog" id="wishDialog" aria-labelledby="dialogTitle">
     <form id="wishForm" method="dialog">
       <button class="close-dialog" type="button" id="closeDialog" aria-label="关闭">×</button>
       <p class="eyebrow"><span></span> LEAVE A LITTLE LIGHT</p>
-      <h2 id="dialogTitle">写下你的祝福</h2>
-      <p class="dialog-note">一句话就好，让这个冬天更暖一点。</p>
+      <h2 id="dialogTitle">写下你的新年祝福</h2>
+      <p class="dialog-note">一句话就好，让新的一年更暖一点。</p>
       <label for="guestName">怎么称呼你 <span>选填</span></label>
       <input id="guestName" name="name" maxlength="24" autocomplete="nickname" placeholder="留个名字，或保持匿名">
-      <label for="guestMessage">你的祝福 <span>必填</span></label>
-      <textarea id="guestMessage" name="message" maxlength="100" rows="3" required placeholder="愿这个冬天，所有等待都有回音……"></textarea>
+      <label for="guestMessage">你的新年祝福 <span>必填</span></label>
+      <textarea id="guestMessage" name="message" maxlength="100" rows="3" required placeholder="愿新的一年，万事顺意，平安喜乐……"></textarea>
       <div class="dialog-bottom"><span id="charCount">0 / 100</span><button class="submit-button" id="submitWish" type="submit">送出祝福 <span>↗</span></button></div>
       <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-      <p class="privacy-note">留言审核通过后会公开显示在树上，请不要填写联系方式或敏感个人信息。</p>
+      <p class="privacy-note">留言只给主人查看，不会向其他访客显示。请不要填写联系方式或敏感个人信息。</p>
     </form>
   </dialog>
-
   <script type="module" src="app.js"></script>
 </body>
 </html>
+
