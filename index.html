@@ -3,61 +3,1597 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071a17">
-  <meta name="description" content="把新年祝福写在树上，点亮新一年的开始。">
-  <title>冬日来信 · 新年祝福树</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#081324">
+  <meta name="description" content="把新年祝福写在树上，点亮新一年的开始。动漫画风升级版。">
+  <title>冬日来信 · 星夜新年祝福树</title>
+  <link rel="preconnect" href="https://geminiai.blog/gemini/fonts-googleapis">
+  <link rel="preconnect" href="https://geminiai.blog/gemini/fonts-gstatic" crossorigin>
+  <link href="https://geminiai.blog/gemini/fonts-googleapis/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #071120;
+      --paper: #fffaf0;
+      --muted: #b6c6d8;
+      --line: rgba(255, 240, 200, 0.16);
+      --gold: #ffe08a;
+      --gold-strong: #ffca57;
+      --sakura: #ffb7c5;
+      --mint: #8ee0c5;
+      --sky-glow: #69b8ff;
+      --serif: "Noto Serif SC", "Songti SC", serif;
+      --sans: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      background: var(--bg-deep);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--paper);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      position: relative;
+      background: transparent;
+    }
+
+    /* Full-bleed Anime Winter Night Background */
+    .anime-bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .anime-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: brightness(0.84) saturate(1.12);
+      transform: scale(1.03);
+      transition: filter 1.2s ease, transform 1.6s ease;
+    }
+
+    body.is-lit .anime-bg-img {
+      filter: brightness(0.96) saturate(1.22);
+      transform: scale(1);
+    }
+
+    .anime-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 65% at 72% 48%, rgba(255, 214, 122, 0.1), transparent 65%),
+        linear-gradient(95deg, rgba(6, 14, 28, 0.72) 0%, rgba(7, 17, 33, 0.42) 44%, rgba(7, 17, 33, 0.14) 100%),
+        linear-gradient(180deg, rgba(5, 11, 22, 0.28) 0%, transparent 28%, rgba(5, 11, 22, 0.56) 100%);
+      transition: background 1.2s ease;
+    }
+
+    body.is-lit .anime-bg-overlay {
+      background:
+        radial-gradient(ellipse 58% 68% at 72% 48%, rgba(255, 215, 118, 0.16), transparent 66%),
+        linear-gradient(95deg, rgba(6, 14, 28, 0.78) 0%, rgba(7, 17, 33, 0.46) 44%, rgba(7, 17, 33, 0.2) 100%),
+        linear-gradient(180deg, rgba(5, 11, 22, 0.35) 0%, transparent 25%, rgba(5, 11, 22, 0.68) 100%);
+    }
+
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .site-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 5.5vw;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 74px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wordmark {
+      font: 600 16px var(--serif);
+      letter-spacing: 0.12em;
+      color: var(--paper);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .wordmark-mark {
+      color: var(--gold);
+      font-size: 20px;
+      filter: drop-shadow(0 0 8px rgba(255, 218, 120, 0.75));
+    }
+
+    .topbar-note {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: rgba(215, 230, 245, 0.78);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ghost-btn {
+      border: 1px solid rgba(255, 232, 168, 0.28);
+      background: rgba(11, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      color: var(--paper);
+      font: 500 12px var(--sans);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(255, 224, 138, 0.12);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Layout */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.78fr) minmax(440px, 1.22fr);
+      align-items: center;
+      min-height: calc(100vh - 134px);
+      gap: 2.2vw;
+      padding: 20px 0 24px;
+    }
+
+    .hero-copy {
+      padding: 0 0 0 1.4vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font: 600 11px var(--sans);
+      letter-spacing: 0.22em;
+      color: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(142, 224, 197, 0.1);
+      border: 1px solid rgba(142, 224, 197, 0.28);
+    }
+
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    h1 {
+      font: 600 clamp(34px, 3.8vw, 56px)/1.38 var(--serif);
+      letter-spacing: 0.06em;
+      margin: 0;
+      color: var(--paper);
+      text-shadow: 0 6px 28px rgba(4, 10, 22, 0.65);
+    }
+
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, #fff5cc 0%, #ffd978 55%, #ffb899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 212, 110, 0.32));
+    }
+
+    .intro {
+      font: 400 15px/1.95 var(--serif);
+      color: #d0deec;
+      letter-spacing: 0.06em;
+      margin: 20px 0 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .start-button,
+    .submit-button {
+      height: 48px;
+      border: 1.5px solid #fff0be;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe799 0%, #ffbe5c 100%);
+      color: #1c1509;
+      padding: 0 26px;
+      font: 600 14px var(--serif);
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 24px rgba(255, 200, 92, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .start-button:hover,
+    .submit-button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 32px rgba(255, 206, 98, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .start-button.is-lit-btn {
+      background: rgba(255, 224, 138, 0.14);
+      color: var(--gold);
+      border-color: rgba(255, 224, 138, 0.65);
+      box-shadow: 0 0 22px rgba(255, 214, 112, 0.22);
+    }
+
+    .replay-button {
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 240, 200, 0.28);
+      background: rgba(10, 22, 42, 0.55);
+      backdrop-filter: blur(8px);
+      color: #dce8f5;
+      padding: 0 18px;
+      font: 500 13px var(--sans);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .replay-button:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(255, 224, 138, 0.12);
+    }
+
+    .helper-card {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(10, 22, 42, 0.54);
+      border: 1px solid rgba(255, 232, 175, 0.2);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 420px;
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #cfe0f2;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .style-switcher {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(5, 13, 26, 0.65);
+      border: 1px solid rgba(255, 232, 175, 0.22);
+      gap: 2px;
+    }
+
+    .style-tab {
+      border: 0;
+      background: transparent;
+      color: #a9bed4;
+      font: 500 11px var(--sans);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .style-tab.active {
+      background: linear-gradient(135deg, rgba(255, 226, 145, 0.92), rgba(255, 189, 102, 0.92));
+      color: #1c1509;
+      font-weight: 600;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      color: #aec2d7;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 240, 200, 0.1);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-dot.open {
+      background: rgba(255, 245, 214, 0.22);
+      border: 1.5px solid rgba(255, 224, 138, 0.85);
+      box-shadow: 0 0 8px rgba(255, 224, 138, 0.45);
+    }
+
+    .legend-dot.lit {
+      background: linear-gradient(135deg, #ffe599, #ff9d6e);
+      border: 1.5px solid #fff7db;
+      box-shadow: 0 0 10px rgba(255, 198, 92, 0.85);
+    }
+
+    /* Tree Stage */
+    .tree-scene {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      height: min(78vh, 710px);
+      min-height: 560px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 236, 186, 0.24);
+      background: radial-gradient(ellipse 72% 72% at 50% 52%, rgba(18, 52, 74, 0.24), rgba(6, 14, 28, 0.32) 78%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(2px);
+    }
+
+    .scene-aura {
+      position: absolute;
+      inset: 8% 10%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(114, 214, 186, 0.14), rgba(255, 210, 118, 0.06) 45%, transparent 72%);
+      filter: blur(22px);
+      z-index: 0;
+      transition: all 1s ease;
+    }
+
+    .tree-scene.is-started .scene-aura {
+      background: radial-gradient(ellipse at 50% 48%, rgba(255, 215, 112, 0.26), rgba(114, 214, 186, 0.12) 48%, transparent 72%);
+    }
+
+    /* High-Detail Illustrated Anime Christmas Tree */
+    .anime-tree-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+      pointer-events: none;
+      filter: brightness(0.64) saturate(0.76) contrast(1.06);
+      transform: scale(1.02);
+      transition: filter 1.25s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s ease;
+    }
+
+    .tree-scene.is-started .anime-tree-art {
+      filter: brightness(1.07) saturate(1.18) contrast(1.04);
+      transform: scale(1);
+    }
+
+    /* Subtle dark gradient vignette around stage edges */
+    .tree-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 82% 82% at 50% 50%, transparent 56%, rgba(5, 13, 26, 0.56) 100%),
+        linear-gradient(180deg, rgba(5, 13, 26, 0.22) 0%, transparent 18%, transparent 82%, rgba(5, 13, 26, 0.58) 100%);
+    }
+
+    /* Ascending golden anime light sweep when lit */
+    .light-sweep {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -40%;
+      height: 38%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255, 232, 150, 0.58), rgba(255, 198, 92, 0.16) 55%, transparent 75%);
+      filter: blur(10px);
+    }
+
+    .tree-scene.is-started .light-sweep {
+      animation: lightWaveRise 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pulsing lens flare over the painted treetop star */
+    .star-flare {
+      position: absolute;
+      left: 50%;
+      top: 12.5%;
+      width: 110px;
+      height: 110px;
+      transform: translate(-50%, -50%) scale(0.75);
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 210, 0.62) 0%, rgba(255, 214, 114, 0.22) 38%, transparent 70%);
+      opacity: 0.35;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .tree-scene.is-started .star-flare {
+      opacity: 0.95;
+      animation: starFlarePulse 2.8s ease-in-out infinite;
+    }
+
+    #particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Wish Slots Layer */
+    .wish-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+
+    /* High-visibility Anime Ema / Hanging Charm Slot (32 slots, repeatable) */
+    .wish-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 60px;
+      max-width: 82px;
+      height: 31px;
+      padding: 2px 7px;
+      border-radius: 9px 9px 11px 11px;
+      border: 1.5px solid rgba(255, 232, 168, 0.78);
+      background: linear-gradient(155deg, rgba(255, 248, 225, 0.2), rgba(11, 24, 46, 0.74));
+      backdrop-filter: blur(6px);
+      color: #fffaf0;
+      font: 500 10px/1.15 var(--serif);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow:
+        0 5px 14px rgba(2, 8, 20, 0.55),
+        0 0 10px rgba(255, 218, 128, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.26s ease,
+        background 0.35s ease,
+        box-shadow 0.26s ease;
+      animation: charmSway var(--sway-dur, 4.4s) ease-in-out var(--sway-delay, 0s) infinite;
+      outline: none;
+    }
+
+    /* Tiny hanging ribbon cord at top of each slot */
+    .wish-slot::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 1.5px;
+      height: 9px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(255, 224, 138, 0.25), rgba(255, 224, 138, 0.88));
+      pointer-events: none;
+    }
+
+    /* Little golden eyelet pin */
+    .wish-slot::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 230, 154, 0.85);
+      box-shadow: 0 0 6px rgba(255, 224, 138, 0.7);
+      pointer-events: none;
+    }
+
+    /* Lit tree makes open slots warmly illuminated and super clear */
+    .tree-scene.is-started .wish-slot:not(.is-filled) {
+      border-color: rgba(255, 224, 138, 0.82);
+      background: linear-gradient(150deg, rgba(255, 244, 210, 0.22), rgba(25, 45, 68, 0.72));
+      box-shadow:
+        0 0 14px rgba(255, 214, 114, 0.28),
+        0 6px 14px rgba(2, 8, 20, 0.42),
+        inset 0 1px 0 rgba(255, 248, 222, 0.45);
+    }
+
+    .wish-slot:hover,
+    .wish-slot:focus-visible {
+      z-index: 12;
+      animation-play-state: paused;
+      transform: translate(-50%, -56%) scale(1.14);
+      border-color: #fff6cf;
+      background: linear-gradient(145deg, rgba(255, 236, 173, 0.42), rgba(52, 82, 116, 0.86));
+      box-shadow:
+        0 0 24px rgba(255, 220, 125, 0.72),
+        0 10px 22px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .wish-slot .slot-icon {
+      font-size: 10px;
+      line-height: 1;
+      color: var(--gold);
+      flex-shrink: 0;
+      text-shadow: 0 0 8px rgba(255, 218, 120, 0.85);
+    }
+
+    .wish-slot .slot-label {
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      color: #fffaf0;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Filled / Lit Wish Slot */
+    .wish-slot.is-filled {
+      border-color: #fff7d6;
+      background: linear-gradient(145deg, rgba(255, 236, 168, 0.95) 0%, rgba(255, 186, 114, 0.94) 100%);
+      color: #2c1908;
+      box-shadow:
+        0 0 22px rgba(255, 198, 92, 0.82),
+        0 6px 18px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .wish-slot.is-filled::after {
+      background: #c84b31;
+      box-shadow: none;
+    }
+
+    .wish-slot.is-filled .slot-icon {
+      color: #b83b24;
+      text-shadow: none;
+    }
+
+    .wish-slot.is-filled .slot-label {
+      color: #2b1808;
+      font-weight: 700;
+    }
+
+    /* Alternative Slot Mode: Starlight Lantern (星光灯笼) */
+    .wish-layer.mode-lantern .wish-slot {
+      min-width: 44px;
+      max-width: 56px;
+      height: 44px;
+      border-radius: 50%;
+      padding: 3px;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .wish-layer.mode-lantern .wish-slot::after {
+      top: 3px;
+      width: 5px;
+      height: 2px;
+      border-radius: 2px;
+    }
+
+    .wish-layer.mode-lantern .wish-slot .slot-icon {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .wish-layer.mode-lantern .wish-slot .slot-label {
+      font-size: 9px;
+    }
+
+    .scene-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(7, 17, 33, 0.72);
+      border: 1px solid rgba(255, 232, 175, 0.24);
+      backdrop-filter: blur(8px);
+      color: #dce9f7;
+      font: 500 11px var(--serif);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Footer */
+    .page-footer {
+      height: 58px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #a9bdd1;
+      font: 500 11px var(--sans);
+      letter-spacing: 0.08em;
+      gap: 12px;
+    }
+
+    .page-footer b {
+      color: var(--gold);
+      font-size: 13px;
+      margin: 0 4px;
+    }
+
+    /* Dialogs */
+    .wish-dialog {
+      width: min(470px, calc(100% - 28px));
+      border: 1.5px solid rgba(255, 224, 138, 0.55);
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(13, 28, 52, 0.96), rgba(8, 17, 34, 0.98));
+      color: var(--paper);
+      padding: 0;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.68), 0 0 40px rgba(255, 214, 114, 0.14);
+    }
+
+    .wish-dialog::backdrop {
+      background: rgba(3, 8, 18, 0.74);
+      backdrop-filter: blur(6px);
+    }
+
+    .wish-dialog form,
+    .admin-panel {
+      padding: 30px 30px 24px;
+      position: relative;
+    }
+
+    .close-dialog {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #dce7f3;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .close-dialog:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(255, 224, 138, 0.12);
+    }
+
+    .wish-dialog .eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .wish-dialog h2 {
+      font: 600 24px var(--serif);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
+    }
+
+    .dialog-note {
+      font: 400 13px var(--serif);
+      color: #b4c8dc;
+      margin: 0 0 20px;
+    }
+
+    .wish-dialog label {
+      font: 500 13px var(--serif);
+      display: block;
+      margin: 14px 0 7px;
+      color: #e6eff8;
+    }
+
+    .wish-dialog label span {
+      font-size: 11px;
+      color: #8ba3bc;
+      margin-left: 6px;
+    }
+
+    .wish-dialog input,
+    .wish-dialog textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 236, 186, 0.24);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--paper);
+      font: 400 14px/1.65 var(--serif);
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wish-dialog input:focus,
+    .wish-dialog textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.16);
+    }
+
+    .wish-dialog input::placeholder,
+    .wish-dialog textarea::placeholder {
+      color: #7c93ab;
+    }
+
+    .dialog-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .dialog-bottom > span {
+      font: 500 12px var(--sans);
+      color: #93abc2;
+    }
+
+    .submit-button {
+      height: 42px;
+      padding: 0 20px;
+      font-size: 13px;
+    }
+
+    .form-feedback {
+      min-height: 18px;
+      font: 500 12px var(--serif);
+      color: var(--mint);
+      margin: 10px 0 0;
+    }
+
+    .form-feedback.error {
+      color: #ff9c94;
+    }
+
+    .privacy-note {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin: 10px 0 0;
+      font: 400 11px/1.65 var(--serif);
+      color: #93a9bf;
+    }
+
+    /* Admin Preview List */
+    .admin-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .admin-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 232, 175, 0.18);
+    }
+
+    .admin-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .admin-item-body {
+      font: 400 13px/1.6 var(--serif);
+      color: #eef4fa;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .admin-empty {
+      text-align: center;
+      padding: 26px 12px;
+      color: #9bb1c7;
+      font: 400 13px var(--serif);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(13, 28, 52, 0.94);
+      border: 1px solid rgba(255, 224, 138, 0.6);
+      color: var(--gold);
+      font: 500 13px var(--serif);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes starBreath {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 232, 160, 0.7)); }
+      50% { transform: scale(1.09); filter: drop-shadow(0 0 22px rgba(255, 224, 128, 0.95)); }
+    }
+
+    @keyframes lightWaveRise {
+      0% { bottom: -36%; opacity: 0; }
+      20% { opacity: 0.95; }
+      80% { opacity: 0.8; }
+      100% { bottom: 96%; opacity: 0; }
+    }
+
+    @keyframes starFlarePulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.78; }
+      50% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
+    }
+
+    @keyframes charmSway {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-1.8deg); }
+      50% { transform: translate(-50%, -50%) rotate(1.8deg); }
+    }
+
+    @media (max-width: 960px) {
+      .site-shell { padding: 0 4.5vw; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 0 20px;
+      }
+      .hero-copy {
+        padding: 0;
+        text-align: center;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .helper-card {
+        margin: 20px auto 0;
+      }
+      .tree-scene {
+        height: min(72vh, 620px);
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { height: 64px; }
+      .topbar-note { display: none; }
+      h1 { font-size: 34px; }
+      .intro { font-size: 13px; margin: 14px 0 20px; }
+      .tree-scene {
+        height: 510px;
+        min-height: 480px;
+        border-radius: 20px;
+      }
+      .wish-slot {
+        min-width: 48px;
+        height: 26px;
+        padding: 1px 5px;
+      }
+      .wish-slot .slot-label {
+        font-size: 9px;
+      }
+      .wish-layer.mode-lantern .wish-slot {
+        min-width: 36px;
+        height: 36px;
+      }
+      .page-footer {
+        font-size: 10px;
+        justify-content: center;
+        text-align: center;
+      }
+      .page-footer span:first-child,
+      .page-footer span:last-child {
+        display: none;
+      }
+      .wish-dialog form,
+      .admin-panel {
+        padding: 24px 20px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- Anime Winter Starry Night Background -->
+  <div class="anime-bg-wrap" aria-hidden="true">
+    <img class="anime-bg-img" src="anime-art-1.jpg" alt="">
+  </div>
+  <div class="anime-bg-overlay" aria-hidden="true"></div>
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
   <main class="site-shell">
     <header class="topbar">
-      <a class="wordmark" href="#top"><span class="wordmark-mark">✳</span> 冬日来信</a>
-      <span class="topbar-note">A LITTLE WISH FOR WINTER</span>
-      <a class="admin-link" href="admin.html">管理入口 <span aria-hidden="true">↗</span></a>
+      <a class="wordmark" href="#top"><span class="wordmark-mark">✦</span> 冬日来信</a>
+      <span class="topbar-note">A LITTLE WISH FOR WINTER NIGHT</span>
+      <div class="topbar-right">
+        <button class="ghost-btn" id="openAdminBtn" type="button">后台入口 <span aria-hidden="true">↗</span></button>
+      </div>
     </header>
+
     <section class="hero" id="top" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> A NEW YEAR WISH TREE</p>
+        <p class="eyebrow"><span></span> ANIME WINTER WISH TREE</p>
         <h1 id="headline">把新年祝福，<br><em>留在这棵树上。</em></h1>
-        <p class="intro">写下一句新年心愿。让每一份心意，<br class="desktop-break">都成为新一年的一点光。</p>
+        <p class="intro">写下一句新年心愿，挂在星夜圣诞树的枝头。<br>让每一份心意，都成为新一年的一点暖光。</p>
+
         <div class="hero-actions">
-          <button class="start-button" id="startButton" type="button"><span>✦</span> 开始点亮</button>
-          <span class="helper-label">点选树上的一片灯光，写下你的新年祝福</span>
+          <button class="start-button" id="startButton" type="button"><span>✦</span> 开始点亮圣诞树</button>
+          <button class="replay-button" id="replayButton" type="button">重播开场</button>
+        </div>
+
+        <div class="helper-card">
+          <div class="helper-row">
+            <span class="progress-pill">✦ 已点亮 <strong id="litCount">0</strong> / 32 处 · 共 <strong id="totalWishes">0</strong> 份祝福</span>
+            <div class="style-switcher" role="group" aria-label="切换许愿格子样式">
+              <button class="style-tab active" data-style="ema" type="button">绘马挂牌</button>
+              <button class="style-tab" data-style="lantern" type="button">星光灯笼</button>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><i class="legend-dot open"></i> 待点亮（可多人叠挂）</span>
+            <span class="legend-item"><i class="legend-dot lit"></i> 已点亮（括号为人数）</span>
+          </div>
         </div>
       </div>
+
       <div class="tree-scene" id="treeScene" aria-label="新年祝福树留言区域">
-        <div class="scene-glow"></div><canvas id="particles" aria-hidden="true"></canvas>
-        <div class="tree-star" aria-hidden="true">✦</div>
-        <div class="tree-greeting" aria-live="polite">A TREE FULL OF<br>NEW YEAR WISHES</div>
-        <div class="wish-layer" id="wishLayer"></div><div class="tree-trunk" aria-hidden="true"></div><div class="tree-ground" aria-hidden="true"></div>
-        <span class="scene-caption">点击树上的小灯 · 写下你的新年祝福</span>
+        <div class="scene-aura"></div>
+
+        <!-- Illustrated Makoto Shinkai Style Anime Christmas Tree -->
+        <img class="anime-tree-art" src="anime-art-2.jpg" alt="动漫画风星夜圣诞树">
+        <div class="tree-vignette" aria-hidden="true"></div>
+        <div class="light-sweep" aria-hidden="true"></div>
+        <div class="star-flare" aria-hidden="true"></div>
+
+        <!-- Sparkle & Magic Ribbon Canvas -->
+        <canvas id="particles" aria-hidden="true"></canvas>
+
+        <!-- 24 Clearly Visible Anime Wish Slots -->
+        <div class="wish-layer" id="wishLayer"></div>
+
+        <span class="scene-caption" id="sceneCaption">点击任意发光挂牌 · 写下你的新年祝福</span>
       </div>
     </section>
+
     <footer class="page-footer">
-      <span>MADE OF LITTLE LIGHTS <b>✳</b></span>
-      <span id="footerStatus">留言只给主人查看，访客看不到其他人的内容</span>
+      <span>MADE OF LITTLE LIGHTS <b>✦</b></span>
+      <span id="footerStatus">留言仅主人可见 · 访客提交的新年祝福仅主人可查看</span>
       <span>新年快乐 <b>♡</b></span>
     </footer>
   </main>
+
+  <!-- Wish Modal -->
   <dialog class="wish-dialog" id="wishDialog" aria-labelledby="dialogTitle">
     <form id="wishForm" method="dialog">
       <button class="close-dialog" type="button" id="closeDialog" aria-label="关闭">×</button>
-      <p class="eyebrow"><span></span> LEAVE A LITTLE LIGHT</p>
+      <p class="eyebrow"><span></span> LEAVE A STARLIGHT WISH · <strong id="slotBadge">#01</strong></p>
       <h2 id="dialogTitle">写下你的新年祝福</h2>
-      <p class="dialog-note">一句话就好，让新的一年更暖一点。</p>
+      <p class="dialog-note" id="dialogNote">一句话就好，把这份心意挂在树上，让新的一年更暖一点。</p>
+
       <label for="guestName">怎么称呼你 <span>选填</span></label>
       <input id="guestName" name="name" maxlength="24" autocomplete="nickname" placeholder="留个名字，或保持匿名">
+
       <label for="guestMessage">你的新年祝福 <span>必填</span></label>
       <textarea id="guestMessage" name="message" maxlength="100" rows="3" required placeholder="愿新的一年，万事顺意，平安喜乐……"></textarea>
-      <div class="dialog-bottom"><span id="charCount">0 / 100</span><button class="submit-button" id="submitWish" type="submit">送出祝福 <span>↗</span></button></div>
+
+      <div class="dialog-bottom">
+        <span id="charCount">0 / 100</span>
+        <button class="submit-button" id="submitWish" type="submit">点亮这盏心愿 <span>✦</span></button>
+      </div>
       <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-      <p class="privacy-note">留言只给主人查看，不会向其他访客显示。请不要填写联系方式或敏感个人信息。</p>
+      <p class="privacy-note">留言只给主人查看，不会向其他访客公开正文内容。请不要填写联系方式或敏感个人信息。</p>
     </form>
   </dialog>
-  <script type="module" src="app.js"></script>
+
+  <!-- Owner Preview Modal -->
+  <dialog class="wish-dialog" id="adminDialog" aria-labelledby="adminTitle">
+    <div class="admin-panel">
+      <button class="close-dialog" type="button" id="closeAdminDialog" aria-label="关闭">×</button>
+      <p class="eyebrow"><span></span> OWNER PREVIEW</p>
+      <h2 id="adminTitle">已收到的新年祝福</h2>
+      <p class="dialog-note">仅展示当前预览中你在本机点亮的祝福，方便测试提交流程。</p>
+      <div class="admin-list" id="adminList"></div>
+      <div class="dialog-bottom">
+        <button class="ghost-btn" id="clearDemoWishes" type="button">清空演示留言</button>
+        <button class="submit-button" id="closeAdminOk" type="button">返回圣诞树</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    (function () {
+      const STORAGE_KEY = 'anime_christmas_wishes_v2';
+      const supabase = createClient('https://naojvquoecrfevyohwri.supabase.co', 'sb_publishable_2quSkrjdhz_IfhLHMSAClg_WVtpITYZ');
+      document.getElementById('openAdminBtn').hidden = true;
+      const skyCanvas = document.getElementById('skyCanvas');
+      const skyCtx = skyCanvas.getContext('2d');
+      const treeCanvas = document.getElementById('particles');
+      const treeCtx = treeCanvas.getContext('2d');
+      const scene = document.getElementById('treeScene');
+      const layer = document.getElementById('wishLayer');
+      const startBtn = document.getElementById('startButton');
+      const replayBtn = document.getElementById('replayButton');
+      const litCountEl = document.getElementById('litCount');
+      const totalWishesEl = document.getElementById('totalWishes');
+      const sceneCaption = document.getElementById('sceneCaption');
+
+      const dialog = document.getElementById('wishDialog');
+      const dialogNoteEl = document.getElementById('dialogNote');
+      const wishForm = document.getElementById('wishForm');
+      const closeDialogBtn = document.getElementById('closeDialog');
+      const nameField = document.getElementById('guestName');
+      const messageField = document.getElementById('guestMessage');
+      const charCountEl = document.getElementById('charCount');
+      const slotBadgeEl = document.getElementById('slotBadge');
+      const feedbackEl = document.getElementById('formFeedback');
+
+      const adminDialog = document.getElementById('adminDialog');
+      const openAdminBtn = document.getElementById('openAdminBtn');
+      const closeAdminBtn = document.getElementById('closeAdminDialog');
+      const closeAdminOk = document.getElementById('closeAdminOk');
+      const clearDemoBtn = document.getElementById('clearDemoWishes');
+      const adminList = document.getElementById('adminList');
+      const toastEl = document.getElementById('toast');
+
+      const styleTabs = Array.from(document.querySelectorAll('.style-tab'));
+
+      let started = false;
+      let startedAt = 0;
+      let activeSlotIndex = null;
+      let slotMode = 'ema';
+      let wishes = loadWishes();
+      let toastTimer = null;
+
+      // 32 pyramidal slot coordinates across 7 tiers of the illustrated anime tree (2+3+4+5+5+6+7 = 32)
+      const SLOT_ROWS = [
+        { y: 29.0, cols: 2, spread: 16 },
+        { y: 37.5, cols: 3, spread: 28 },
+        { y: 46.0, cols: 4, spread: 39 },
+        { y: 54.5, cols: 5, spread: 50 },
+        { y: 63.0, cols: 5, spread: 58 },
+        { y: 71.5, cols: 6, spread: 68 },
+        { y: 80.0, cols: 7, spread: 78 }
+      ];
+
+      const slotCoords = [];
+      SLOT_ROWS.forEach((row) => {
+        for (let c = 0; c < row.cols; c++) {
+          const t = row.cols === 1 ? 0 : (c / (row.cols - 1)) - 0.5;
+          slotCoords.push({
+            x: 50 + t * row.spread,
+            y: row.y + (c % 2 === 0 ? -0.9 : 0.9)
+          });
+        }
+      });
+
+      function loadWishes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const normalized = {};
+              for (const [k, v] of Object.entries(parsed)) {
+                normalized[k] = Array.isArray(v) ? v : (v ? [v] : []);
+              }
+              return normalized;
+            }
+          }
+        } catch (e) {
+          // ignore storage errors in restricted frames
+        }
+        return {};
+      }
+
+      function saveWishes() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      // Render 32 clear anime wish slots (supports repeatable selection: 星愿1 -> 星愿1（1）)
+      function renderSlots() {
+        layer.classList.toggle('mode-lantern', slotMode === 'lantern');
+        layer.innerHTML = '';
+        let litSlots = 0;
+        let totalWishes = 0;
+
+        slotCoords.forEach((pos, idx) => {
+          const list = Array.isArray(wishes[idx]) ? wishes[idx] : [];
+          const count = list.length;
+          if (count > 0) {
+            litSlots++;
+            totalWishes += count;
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wish-slot' + (count > 0 ? ' is-filled' : '');
+          btn.style.left = pos.x + '%';
+          btn.style.top = pos.y + '%';
+          btn.style.setProperty('--sway-dur', (3.6 + (idx % 5) * 0.45).toFixed(2) + 's');
+          btn.style.setProperty('--sway-delay', ((idx % 7) * -0.55).toFixed(2) + 's');
+          btn.dataset.index = String(idx);
+
+          const slotNum = idx + 1;
+          btn.setAttribute(
+            'aria-label',
+            count > 0
+              ? `星愿${slotNum}，已收到 ${count} 份祝福，点击继续挂上祝福`
+              : `点击在星愿${slotNum}写下新年祝福`
+          );
+
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'slot-icon';
+          iconSpan.textContent = count > 0 ? '★' : (slotMode === 'lantern' ? '✧' : '✦');
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'slot-label';
+          if (slotMode === 'lantern') {
+            labelSpan.textContent = count > 0 ? `${slotNum}（${count}）` : `${slotNum}`;
+          } else {
+            labelSpan.textContent = count > 0 ? `星愿${slotNum}（${count}）` : `星愿${slotNum}`;
+          }
+
+          btn.append(iconSpan, labelSpan);
+          btn.addEventListener('click', () => onSlotClick(idx, pos));
+          layer.appendChild(btn);
+        });
+
+        litCountEl.textContent = String(litSlots);
+        totalWishesEl.textContent = String(totalWishes);
+      }
+
+      function onSlotClick(idx, pos) {
+        if (!started) {
+          startLighting(true);
+        }
+        const existingCount = Array.isArray(wishes[idx]) ? wishes[idx].length : 0;
+        const slotNum = idx + 1;
+        activeSlotIndex = idx;
+        slotBadgeEl.textContent = existingCount > 0 ? `星愿${slotNum}（已有 ${existingCount} 份）` : `星愿${slotNum}`;
+        dialogNoteEl.textContent = existingCount > 0
+          ? `这处枝头已挂上 ${existingCount} 份新年祝福，写下你的心愿一起叠亮它吧。`
+          : '一句话就好，把这份心意挂在树上，让新的一年更暖一点。';
+        nameField.value = '';
+        messageField.value = '';
+        charCountEl.textContent = '0 / 100';
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'form-feedback';
+        dialog.showModal();
+        messageField.focus();
+      }
+
+      // Lighting animation trigger
+      function startLighting(silent) {
+        if (started) return;
+        started = true;
+        startedAt = performance.now();
+        document.body.classList.add('is-lit');
+        scene.classList.add('is-started');
+        startBtn.classList.add('is-lit-btn');
+        startBtn.innerHTML = '<span>✦</span> 圣诞树已点亮';
+        sceneCaption.textContent = '点选树上任意发光挂牌 · 挂上你的新年心愿';
+
+        // Trigger anime star burst at the top & ribbon spiral
+        spawnBurst(treeW * 0.5, treeH * 0.11, 34);
+        if (!silent) {
+          showToast('星夜圣诞树已点亮！点击树上任意挂牌写下祝福 ✦');
+        }
+      }
+
+      function replayIntro() {
+        started = false;
+        document.body.classList.remove('is-lit');
+        scene.classList.remove('is-started');
+        startBtn.classList.remove('is-lit-btn');
+        startBtn.innerHTML = '<span>✦</span> 开始点亮圣诞树';
+        sceneCaption.textContent = '点击「开始点亮」或直接点击任意挂牌';
+        initTreeParticles();
+        showToast('已重置到冬夜初雪状态，点击「开始点亮圣诞树」查看动效');
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (!started) {
+          startLighting(false);
+        } else {
+          spawnBurst(treeW * 0.5, treeH * 0.11, 24);
+          showToast('圣诞树正闪耀着呢，选一个树上的挂牌写祝福吧 ✦');
+        }
+      });
+
+      replayBtn.addEventListener('click', replayIntro);
+
+      styleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          slotMode = tab.dataset.style === 'lantern' ? 'lantern' : 'ema';
+          styleTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          renderSlots();
+          showToast(slotMode === 'lantern' ? '已切换为「星光灯笼」格子样式' : '已切换为「绘马挂牌」格子样式');
+        });
+      });
+
+      // Wish dialog handlers
+      messageField.addEventListener('input', () => {
+        charCountEl.textContent = `${messageField.value.length} / 100`;
+      });
+
+      closeDialogBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+            wishForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = messageField.value.trim();
+        const display_name = nameField.value.trim().slice(0, 24) || '匿名旅人';
+        if (!message || activeSlotIndex === null) return;
+        const button = document.getElementById('submitWish');
+        button.disabled = true;
+        feedbackEl.textContent = '正在送出祝福…';
+        let error = null;
+        const candidates = Array.from({length:28}, (_,i)=>i).sort(()=>Math.random()-.5);
+        for (const slot_index of candidates) {
+          const result = await supabase.from('wishes').insert({display_name,message,slot_index,color:'#f2d98e'});
+          error = result.error;
+          if (!error) break;
+          if (error.code !== '23505') break;
+        }
+        button.disabled = false;
+        if (error) {
+          feedbackEl.textContent = '暂时没有送出成功，请稍后重试。';
+          feedbackEl.className = 'form-feedback error';
+          return;
+        }
+        const pos = slotCoords[activeSlotIndex];
+        if (pos) spawnBurst((pos.x / 100) * treeW, (pos.y / 100) * treeH, 34);
+        feedbackEl.textContent = '收到啦！祝福已提交，只有主人可以查看。';
+        feedbackEl.className = 'form-feedback';
+        setTimeout(() => { dialog.close(); showToast('新年祝福已送达 ✦'); }, 700);
+      });
+
+      // Owner preview dialog
+      function renderAdminList() {
+        const entries = [];
+        Object.keys(wishes)
+          .map(Number)
+          .sort((a, b) => a - b)
+          .forEach((slotIdx) => {
+            const list = Array.isArray(wishes[slotIdx]) ? wishes[slotIdx] : [];
+            list.forEach((item, seq) => {
+              entries.push({ ...item, slotIdx, seq: seq + 1, slotTotal: list.length });
+            });
+          });
+
+        if (!entries.length) {
+          adminList.innerHTML = '<div class="admin-empty">还没有收到祝福，先在树上点亮一盏星愿试试吧 ✦</div>';
+          return;
+        }
+        adminList.innerHTML = '';
+        entries.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'admin-item';
+
+          const head = document.createElement('div');
+          head.className = 'admin-item-head';
+          head.textContent = `星愿${item.slotIdx + 1}（${item.seq}/${item.slotTotal}） · ${item.display_name}（${item.created_at}）`;
+
+          const body = document.createElement('p');
+          body.className = 'admin-item-body';
+          body.textContent = item.message;
+
+          card.append(head, body);
+          adminList.appendChild(card);
+        });
+      }
+
+      openAdminBtn.addEventListener('click', () => {
+        renderAdminList();
+        adminDialog.showModal();
+      });
+      closeAdminBtn.addEventListener('click', () => adminDialog.close());
+      closeAdminOk.addEventListener('click', () => adminDialog.close());
+      adminDialog.addEventListener('click', (e) => {
+        if (e.target === adminDialog) adminDialog.close();
+      });
+      clearDemoBtn.addEventListener('click', () => {
+        wishes = {};
+        saveWishes();
+        renderSlots();
+        renderAdminList();
+        showToast('已清空本机演示留言');
+      });
+
+      // ===== Canvas 1: Anime Falling Snow & Shooting Stars =====
+      let skyW = 0, skyH = 0;
+      const snowflakes = [];
+      const shootingStars = [];
+
+      function resizeSky() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        skyW = window.innerWidth;
+        skyH = window.innerHeight;
+        skyCanvas.width = Math.floor(skyW * dpr);
+        skyCanvas.height = Math.floor(skyH * dpr);
+        skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        snowflakes.length = 0;
+        const count = Math.min(95, Math.max(45, Math.floor(skyW / 18)));
+        for (let i = 0; i < count; i++) {
+          snowflakes.push({
+            x: Math.random() * skyW,
+            y: Math.random() * skyH,
+            r: 0.9 + Math.random() * 2.5,
+            vx: -0.22 + Math.random() * 0.48,
+            vy: 0.45 + Math.random() * 0.95,
+            alpha: 0.28 + Math.random() * 0.55,
+            wobble: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function maybeSpawnShootingStar() {
+        if (shootingStars.length < 2 && Math.random() < 0.008) {
+          shootingStars.push({
+            x: skyW * (0.25 + Math.random() * 0.65),
+            y: skyH * (0.04 + Math.random() * 0.22),
+            vx: -(6 + Math.random() * 5),
+            vy: 2.2 + Math.random() * 2.4,
+            life: 0,
+            maxLife: 38 + Math.random() * 22
+          });
+        }
+      }
+
+      // ===== Canvas 2: Anime Tree Magic Fireflies, Spiral Sparkles & Bursts =====
+      let treeW = 0, treeH = 0;
+      const fireflies = [];
+      const bursts = [];
+
+      function initTreeParticles() {
+        fireflies.length = 0;
+        const count = 96;
+        for (let i = 0; i < count; i++) {
+          const v = 0.14 + Math.random() * 0.72;
+          const halfSpread = 0.06 + 0.34 * Math.pow(v, 0.88);
+          const u = 0.5 + (Math.random() * 2 - 1) * halfSpread;
+          fireflies.push({
+            tx: u * treeW,
+            ty: v * treeH,
+            angle: Math.random() * Math.PI * 2,
+            orbitR: 18 + Math.random() * 55,
+            speed: 0.00055 + Math.random() * 0.0008,
+            r: 1.3 + Math.random() * 2.5,
+            phase: Math.random() * Math.PI * 2,
+            delay: v * 580 + Math.random() * 240,
+            color: ['#fff5cc', '#ffd978', '#9cf2d6', '#ffc2cc'][i % 4]
+          });
+        }
+      }
+
+      function spawnBurst(cx, cy, count) {
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const sp = 1.4 + Math.random() * 3.8;
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 0.8,
+            r: 1.5 + Math.random() * 2.6,
+            life: 0,
+            maxLife: 34 + Math.random() * 24,
+            color: ['#fff7d4', '#ffd872', '#ffb7c5', '#99f0d4'][i % 4]
+          });
+        }
+      }
+
+      function resizeTree() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = scene.getBoundingClientRect();
+        treeW = rect.width;
+        treeH = rect.height;
+        treeCanvas.width = Math.floor(treeW * dpr);
+        treeCanvas.height = Math.floor(treeH * dpr);
+        treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initTreeParticles();
+      }
+
+      function drawFourPointStar(ctx, x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y - size);
+        ctx.quadraticCurveTo(x, y, x + size, y);
+        ctx.quadraticCurveTo(x, y, x, y + size);
+        ctx.quadraticCurveTo(x, y, x - size, y);
+        ctx.quadraticCurveTo(x, y, x, y - size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let rafId = 0;
+      function animate(now) {
+        // 1. Sky snow + shooting stars
+        skyCtx.clearRect(0, 0, skyW, skyH);
+        for (const f of snowflakes) {
+          f.wobble += 0.015;
+          f.x += f.vx + Math.sin(f.wobble) * 0.25;
+          f.y += f.vy;
+          if (f.y > skyH + 6) { f.y = -6; f.x = Math.random() * skyW; }
+          if (f.x < -6) f.x = skyW + 6;
+          if (f.x > skyW + 6) f.x = -6;
+          skyCtx.globalAlpha = f.alpha;
+          skyCtx.fillStyle = '#eef7ff';
+          skyCtx.beginPath();
+          skyCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+        maybeSpawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const s = shootingStars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life++;
+          const progress = s.life / s.maxLife;
+          const alpha = Math.sin(progress * Math.PI) * 0.85;
+          const grad = skyCtx.createLinearGradient(s.x, s.y, s.x - s.vx * 8, s.y - s.vy * 8);
+          grad.addColorStop(0, `rgba(255, 248, 220, ${alpha})`);
+          grad.addColorStop(1, 'rgba(255, 248, 220, 0)');
+          skyCtx.strokeStyle = grad;
+          skyCtx.lineWidth = 1.6;
+          skyCtx.beginPath();
+          skyCtx.moveTo(s.x, s.y);
+          skyCtx.lineTo(s.x - s.vx * 8, s.y - s.vy * 8);
+          skyCtx.stroke();
+          if (s.life >= s.maxLife) shootingStars.splice(i, 1);
+        }
+        skyCtx.globalAlpha = 1;
+
+        // 2. Tree magic particles
+        treeCtx.clearRect(0, 0, treeW, treeH);
+        for (const p of fireflies) {
+          const twinkle = 0.45 + 0.55 * Math.sin(now * 0.0032 + p.phase);
+          let x, y;
+          if (started) {
+            const elapsed = Math.max(0, now - startedAt - p.delay);
+            const t = Math.min(1, elapsed / 900);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const ox = p.tx + Math.cos(now * p.speed + p.angle) * p.orbitR * (1 - ease);
+            const oy = p.ty + Math.sin(now * p.speed + p.angle) * (p.orbitR * 0.55) * (1 - ease);
+            x = ox + Math.sin(now * 0.0014 + p.phase) * 3.5;
+            y = oy + Math.cos(now * 0.0016 + p.phase) * 3.5;
+          } else {
+            x = p.tx + Math.cos(now * p.speed + p.angle) * p.orbitR;
+            y = p.ty + Math.sin(now * p.speed + p.angle) * (p.orbitR * 0.55);
+          }
+
+          if (started && twinkle > 0.78) {
+            drawFourPointStar(treeCtx, x, y, p.r * 3.1, p.color, 0.85 * twinkle);
+          } else {
+            treeCtx.globalAlpha = (started ? 0.85 : 0.45) * twinkle;
+            treeCtx.fillStyle = p.color;
+            treeCtx.beginPath();
+            treeCtx.arc(x, y, p.r * (0.75 + twinkle * 0.35), 0, Math.PI * 2);
+            treeCtx.fill();
+          }
+        }
+
+        // 3. Burst particles
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.045;
+          b.vx *= 0.97;
+          b.life++;
+          const alpha = Math.max(0, 1 - b.life / b.maxLife);
+          drawFourPointStar(treeCtx, b.x, b.y, b.r * 2.2, b.color, alpha);
+          if (b.life >= b.maxLife) bursts.splice(i, 1);
+        }
+        treeCtx.globalAlpha = 1;
+
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function handleResize() {
+        resizeSky();
+        resizeTree();
+      }
+
+      renderSlots();
+      handleResize();
+      window.addEventListener('resize', handleResize);
+      rafId = requestAnimationFrame(animate);
+      window.addEventListener('beforeunload', () => cancelAnimationFrame(rafId));
+    })();
+  </script>
 </body>
 </html>
 
